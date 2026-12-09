@@ -1,0 +1,11 @@
+{% set subpages = nav_page.children.published.nonModular %}
+{% if subpages.count > 0 %}
+    <nav class="widget" aria-label="{{ nav_title|e }}">
+        <h2 class="widget__title">{{ nav_title|e }}</h2>
+        <ul class="widget__list">
+            {% for sub in subpages %}
+                <li><a href="{{ sub.url }}"{% if sub.active %} aria-current="page"{% endif %}>{{ sub.menu|e }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endif %}

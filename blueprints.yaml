@@ -1,0 +1,76 @@
+name: TheMizen
+slug: the-mizen
+type: theme
+version: 0.1.0
+description: 'A responsive Grav theme: top navigation, main content area, optional right-hand sidebar. It has a built in Image Gallery and a method to keep images changed on the server updated on the page'
+icon: columns
+author:
+  name: TheMetMan
+  email: themetman@themetman.net
+license: MIT
+
+compatibility:
+  grav: ['2.0']
+
+dependencies:
+  - { name: grav, version: '>=2.0.0' }
+
+form:
+  validation: loose
+  fields:
+    sidebar_section:
+      type: section
+      title: Sidebar
+      underline: true
+
+    sidebar.enabled:
+      type: toggle
+      label: Show sidebar
+      help: 'Turn the right-hand sidebar on or off for the whole site. A single page can hide it with "sidebar: false" in its header.'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+
+    sidebar.title:
+      type: text
+      label: Intro title
+      default: About
+
+    sidebar.text:
+      type: textarea
+      label: Intro text
+      help: Markdown is supported. Leave empty to hide the intro.
+
+    sidebar.recent_title:
+      type: text
+      label: Recent pages title
+      default: Recent posts
+
+    sidebar.recent_route:
+      type: text
+      label: Recent pages route
+      help: Route of the page whose children are listed, for example /blog. Leave empty to hide the list.
+      default: /blog
+
+    sidebar.recent_count:
+      type: number
+      label: Recent pages to show
+      default: 5
+      validate:
+        type: int
+        min: 1
+        max: 20
+
+    footer_section:
+      type: section
+      title: Footer
+      underline: true
+
+    footer_text:
+      type: text
+      label: Footer text
+      help: Shown after the copyright year. Defaults to the site title.

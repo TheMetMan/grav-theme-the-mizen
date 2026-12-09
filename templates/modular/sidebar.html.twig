@@ -1,0 +1,6 @@
+<section class="widget" id="{{ page.slug|e }}">
+    {% if page.title and not (page.header.show_title is same as(false)) %}
+        <h2 class="widget__title">{{ page.title|e }}</h2>
+    {% endif %}
+    <div class="prose">{{ page.content|raw }}</div>
+</section>

@@ -1,0 +1,23 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    {% set hide_title = page.header.show_title is same as(false) %}
+    <article class="entry">
+        <header class="entry__header{% if hide_title %} entry__header--compact{% endif %}">
+            <h1{% if hide_title %} class="visually-hidden"{% endif %}>{{ page.title|e }}</h1>
+            <p class="meta">
+                <time datetime="{{ page.date|date('Y-m-d') }}">{{ page.date|date('j F Y') }}</time>
+            </p>
+        </header>
+        <div class="prose">
+            {{ page.content|raw }}
+        </div>
+        {% if page.taxonomy.tag %}
+            <ul class="tags" aria-label="Tags">
+                {% for tag in page.taxonomy.tag %}
+                    <li>{{ tag|e }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </article>
+{% endblock %}

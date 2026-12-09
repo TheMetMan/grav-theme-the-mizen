@@ -1,0 +1,4 @@
+<section class="module module--text" id="{{ page.slug|e }}">
+    {% if page.header.show_title %}<h2 class="module__title">{{ page.title|e }}</h2>{% endif %}
+    <div class="prose">{{ page.content|raw }}</div>
+</section>

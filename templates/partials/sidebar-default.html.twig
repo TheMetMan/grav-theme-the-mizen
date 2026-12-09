@@ -1,0 +1,49 @@
+{% set sb = theme_config.sidebar %}
+<aside class="sidebar" aria-label="Sidebar">
+
+    {% if page.header.sidebar_content %}
+        <section class="widget prose">
+            {{ page.header.sidebar_content|markdown }}
+        </section>
+    {% endif %}
+
+    {% if sb.text %}
+        <section class="widget">
+            {% if sb.title %}<h2 class="widget__title">{{ sb.title|e }}</h2>{% endif %}
+            <div class="prose">{{ sb.text|markdown }}</div>
+        </section>
+    {% endif %}
+
+    {% set parent = page.parent %}
+    {% if parent and not parent.root and parent.children.visible.count > 1 %}
+        <section class="widget">
+            <h2 class="widget__title">{{ parent.menu|e }}</h2>
+            <ul class="widget__list">
+                {% for sibling in parent.children.visible %}
+                    <li><a href="{{ sibling.url }}"{% if sibling.active %} aria-current="page"{% endif %}>{{ sibling.menu|e }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if sb.recent_route %}
+        {% set recent_root = page.find(sb.recent_route) %}
+        {% if recent_root %}
+            {% set recent = recent_root.children.published.order('date', 'desc').slice(0, sb.recent_count|default(5)) %}
+            {% if recent.count > 0 %}
+                <section class="widget">
+                    <h2 class="widget__title">{{ sb.recent_title|default('Recent posts')|e }}</h2>
+                    <ul class="widget__list widget__list--dated">
+                        {% for post in recent %}
+                            <li>
+                                <a href="{{ post.url }}">{{ post.title|e }}</a>
+                                <time datetime="{{ post.date|date('Y-m-d') }}">{{ post.date|date('j M Y') }}</time>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+
+</aside>

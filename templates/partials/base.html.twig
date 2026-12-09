@@ -1,0 +1,49 @@
+{% set theme_config = attribute(config.themes, config.system.pages.theme) %}
+{% set show_sidebar = theme_config.sidebar.enabled and not (page.header.sidebar is same as(false)) %}
+{% if page.template == 'modular' %}
+    {% set sidebar_html %}{% for module in page.collection() if module.template in ['sidebar', 'modular/sidebar'] %}{{ module.content|raw }}{% endfor %}{% endset %}
+    {% set sidebar_nav %}{% for module in page.collection() if module.template in ['sidebar', 'modular/sidebar'] and module.header.show_subpages %}{% include 'partials/subpages.html.twig' with {'nav_page': page, 'nav_title': module.header.subpages_title|default('In this section')} %}{% endfor %}{% endset %}
+    {% set show_sidebar = show_sidebar and (sidebar_html|trim != '') %}
+{% endif %}
+{% do assets.addCss('theme://css/theme.css', 100) %}
+{% do assets.addCss('theme://css/custom.css', {priority: 50}) %}
+{% do assets.addJs('theme://js/theme.js', {'priority': 100, 'loading': 'defer'}) %}
+<!DOCTYPE html>
+<html lang="{{ grav.language.getActive ?: 'en' }}">
+<head>
+{% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.title and not page.home %}{{ page.title|e }} | {% endif %}{{ site.title|e }}</title>
+    {% for meta in page.metadata %}
+    <meta {% if meta.name %}name="{{ meta.name|e }}" {% endif %}{% if meta.property %}property="{{ meta.property|e }}" {% endif %}content="{{ meta.content|e }}">
+    {% endfor %}
+    <link rel="canonical" href="{{ page.url(true, true) }}">
+    <link rel="icon" href="{{ url('theme://images/favicon.ico') }}" sizes="64x64">
+    <link rel="icon" type="image/png" href="{{ url('theme://images/logo.png') }}" sizes="64x64">
+    <script>document.documentElement.classList.add('js');</script>
+    {% block stylesheets %}{{ assets.css()|raw }}{% endblock %}
+    {% block javascripts %}{{ assets.js()|raw }}{% endblock %}
+{% endblock %}
+</head>
+<body class="template-{{ page.template|e }}{% if page.header.body_classes %} {{ page.header.body_classes|e }}{% endif %}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {% include 'partials/navigation.html.twig' %}
+
+    <div class="layout{% if show_sidebar %} has-sidebar{% endif %}">
+        <main id="main" class="content">
+            {% block content %}{% endblock %}
+        </main>
+        {% if show_sidebar %}
+            {% include 'partials/sidebar.html.twig' %}
+        {% endif %}
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>&copy; {{ 'now'|date('Y') }} {{ theme_config.footer_text ?: site.title|e }}</p>
+        </div>
+    </footer>
+</body>
+</html>

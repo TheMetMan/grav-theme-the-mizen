@@ -1,0 +1,14 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    {% set hide_title = page.header.show_title is same as(false) %}
+    <article class="entry">
+        <header class="entry__header{% if hide_title %} entry__header--compact{% endif %}">
+            <h1{% if hide_title %} class="visually-hidden"{% endif %}>{{ page.title|e }}</h1>
+        </header>
+        <div class="prose">
+            {{ page.content|raw }}
+            <p><a href="{{ home_url }}">Go to the home page</a></p>
+        </div>
+    </article>
+{% endblock %}

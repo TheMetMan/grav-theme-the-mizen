@@ -1,0 +1,29 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    {% set hide_title = page.header.show_title is same as(false) %}
+    <header class="entry__header{% if hide_title %} entry__header--compact{% endif %}">
+        <h1{% if hide_title %} class="visually-hidden"{% endif %}>{{ page.title|e }}</h1>
+    </header>
+
+    {% if page.content %}
+        <div class="prose">{{ page.content|raw }}</div>
+    {% endif %}
+
+    {% set collection = page.collection() %}
+    <ul class="post-list">
+        {% for post in collection %}
+            <li class="post-list__item">
+                <h2 class="post-list__title"><a href="{{ post.url }}">{{ post.title|e }}</a></h2>
+                <p class="meta"><time datetime="{{ post.date|date('Y-m-d') }}">{{ post.date|date('j F Y') }}</time></p>
+                <div class="prose">{{ post.summary|raw }}</div>
+            </li>
+        {% else %}
+            <li class="post-list__empty">There are no posts here yet.</li>
+        {% endfor %}
+    </ul>
+
+    {% if config.plugins.pagination.enabled and collection.params.pagination %}
+        {% include 'partials/pagination.html.twig' with {'base_url': page.url, 'pagination': collection.params.pagination} %}
+    {% endif %}
+{% endblock %}

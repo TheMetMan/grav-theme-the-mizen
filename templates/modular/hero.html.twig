@@ -1,0 +1,8 @@
+{% set hide_title = (page.header.show_title is same as(false)) or (page.parent.header.show_title is same as(false)) %}
+<section class="module module--hero" id="{{ page.slug|e }}">
+    <h1{% if hide_title %} class="visually-hidden"{% endif %}>{{ page.title|e }}</h1>
+    <div class="prose">{{ page.content|raw }}</div>
+    {% if page.header.button.url %}
+        <p><a class="button" href="{{ page.header.button.url|e }}">{{ page.header.button.text|default('Read more')|e }}</a></p>
+    {% endif %}
+</section>

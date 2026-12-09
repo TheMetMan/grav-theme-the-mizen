@@ -1,0 +1,12 @@
+<section class="module module--features" id="{{ page.slug|e }}">
+    <h2 class="module__title">{{ page.title|e }}</h2>
+    {% if page.content %}<div class="prose">{{ page.content|raw }}</div>{% endif %}
+    <ul class="features">
+        {% for feature in page.header.features %}
+            <li class="features__item">
+                <h3 class="features__title">{{ feature.title|e }}</h3>
+                <p class="features__text">{{ feature.text|e }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+</section>

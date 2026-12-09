@@ -1,0 +1,8 @@
+{% if page.template == 'modular' %}
+    <aside class="sidebar" aria-label="Sidebar">
+        {{ sidebar_html|raw }}
+        {{ sidebar_nav|raw }}
+    </aside>
+{% else %}
+    {% include 'partials/sidebar-default.html.twig' %}
+{% endif %}

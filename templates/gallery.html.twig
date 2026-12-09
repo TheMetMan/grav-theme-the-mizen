@@ -1,0 +1,53 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {% set images = page.media.images %}
+    {% set names = images|keys %}
+    {% set total = names|length %}
+    {% set sep = config.system.param_sep %}
+    {% set raw = uri.param('image') ?: '' %}
+    {% set n = (raw matches '/^[0-9]+$/') ? raw|number_format(0, '', '') : 0 %}
+
+    {% if n >= 1 and n <= total %}
+
+        {# Large image with arrows and caption #}
+	{% set key = names[n - 1] %}
+	{% set image = images[key] %}	
+	{% set caption = page.header.captions[key] %}
+        <div class="viewer">
+            {% if n > 1 %}
+                <a class="viewer__arrow" rel="prev" href="{{ page.url }}/image{{ sep }}{{ n - 1 }}" aria-label="Previous image">&#8249;</a>
+            {% else %}
+                <span class="viewer__arrow is-disabled" aria-hidden="true">&#8249;</span>
+            {% endif %}
+
+            <figure class="viewer__figure">
+		{# <p>key: {{ key }} | caption: {{ caption }} | captions: {{ page.header.captions|json_encode }}</p> #}
+                <img src="{{ image.url }}" alt="{{ (caption ?: image.filename)|e }}">
+                {% if caption %}
+                    <figcaption class="viewer__caption">{{ caption|e }}</figcaption>
+                {% endif %}
+            </figure>
+
+            {% if n < total %}
+                <a class="viewer__arrow" rel="next" href="{{ page.url }}/image{{ sep }}{{ n + 1 }}" aria-label="Next image">&#8250;</a>
+            {% else %}
+                <span class="viewer__arrow is-disabled" aria-hidden="true">&#8250;</span>
+            {% endif %}
+        </div>
+        <p class="viewer__bar">
+            <a href="{{ page.url }}">&larr; All photos</a>
+            <span>{{ n }} / {{ total }}</span>
+        </p>
+
+    {% else %}
+
+        {# Thumbnails #}
+        {{ page.content|raw }}
+        {% for image in images %}
+            <a href="{{ page.url }}/image{{ sep }}{{ loop.index }}">
+                <img src="{{ image.cropResize(300, 200).url }}" alt="{{ image.filename|e }}" loading="lazy">
+            </a>
+        {% endfor %}
+
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+enabled: true
+sidebar:
+  enabled: true
+  show_title: false
+  # title: default Sidebar
+  # text: 'This is the default Sidebar'
+  recent_title: Recent posts
+  recent_route: /blog
+  recent_count: 5
+footer_text: ''
