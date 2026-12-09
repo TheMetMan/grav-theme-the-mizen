@@ -1,4 +1,4 @@
-# the-mizen
+# grav-theme-the-mizen
 
 A responsive Grav theme: top navigation, main content area, optional right-hand sidebar. It has a built-in Image Gallery and a method to keep images changed on the server updated on the page
 
