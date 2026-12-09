@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('site-nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
   if (!toggle || !nav) { return; }
 
   function setOpen(open) {
@@ -22,7 +22,8 @@
   });
 
   // Reset the mobile menu when the window grows to the desktop layout.
-  var desktop = window.matchMedia('(min-width: 48rem)');
+  const desktop = window.matchMedia('(min-width: 48rem)');
+
   function onChange(event) { if (event.matches) { setOpen(false); } }
   if (desktop.addEventListener) {
     desktop.addEventListener('change', onChange);
