@@ -21,8 +21,8 @@
   --dark-background: #9f9f68;
   --light-background: #afaf99;
   --ink: #004A4D;
-  --muted: #566273;
-  --rule: #d8dce3;
+  --muted: #377376;
+  --rule: #c8c8b1;
   --accent: #FFFF66;
   --accent-soft: #e5eafb;
   --astro-red: #870C25;
@@ -31,6 +31,12 @@
   --font-ui: BasicFont, sans-serif;
   --font-text: BasicFont, sans-serif;
   --font-code: CodeFont, monospace;
+
+  --test-yellow: #feda6a;
+  --test-white: #d4d4dc;
+  --test-grey: #393f4d;
+  --test-slate: #1d1e22;
+
 
 /*
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -49,7 +55,7 @@
     --dark-background: #9f9f68;
     --light-background: #afaf99;
     --ink: #004A4D;
-    --muted: #9aa6b6;
+    --muted: #377376;
     --rule: #28313d;
     --accent: #FFFF66;
     --accent-soft: #9f9f68;
