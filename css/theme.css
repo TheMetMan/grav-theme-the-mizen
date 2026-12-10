@@ -2,17 +2,17 @@
 
 @font-face {
   font-family: "HeadingFont";
-  src: url(../fonts/uncial-antiqua.ttf.woff) format('woff');
+  src: url(../fonts/Roboto-Medium.ttf.woff) format('woff');
 }
 @font-face {
   font-family: "BasicFont";
-  src: url(../fonts/DejaVu-Sans.ttf.woff) format('woff');
+  src: url(../fonts/Roboto-Medium.ttf.woff) format('woff');
   font-weight: normal;
   font-style: normal;
 }
 @font-face {
   font-family: "CodeFont";
-  src: url(../fonts/DejaVu-Sans-Mono.ttf.woff) format('woff');
+  src: url(../fonts/roboto-mono-thin.ttf.woff) format('woff');
   font-weight: normal;
   font-style: normal;
 }
