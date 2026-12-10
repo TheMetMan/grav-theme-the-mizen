@@ -23,7 +23,6 @@
   --ink: #004A4D;
   --muted: #377376;
   --accent: #FFFF66;
-  --accent-soft: #e5eafb;
   --astro-red: #870C25;
 
   --font-header: HeadingFont, serif;
@@ -56,7 +55,6 @@
     --ink: #004A4D;
     --muted: #377376;
     --accent: #FFFF66;
-    --accent-soft: #9f9f68;
     --astro-red: #870C25;
   }
 }
@@ -242,7 +240,7 @@ h1, h2, h3, h4 { font-family: var(--font-ui), sans-serif; letter-spacing: -0.02e
   border-left: 3px solid var(--accent); color: var(--muted);
 }
 .prose code, .prose pre { font-family: var(--font-code) monospace; font-size: 0.9em; }
-.prose code { background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 0.25rem; }
+.prose code { background: var(--light-background); padding: 0.1em 0.35em; border-radius: 0.25rem; }
 .prose pre { background: var(--light-background); border: 1px solid var(--light-background); border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; font-family: var(--font-ui), sans-serif; font-size: 0.95rem; }
@@ -250,7 +248,7 @@ h1, h2, h3, h4 { font-family: var(--font-ui), sans-serif; letter-spacing: -0.02e
 .prose hr { border: 0; border-top: 1px solid var(--light-background); margin: 2rem 0; }
 
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 2rem 0 0; }
-.tags li { background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; }
+.tags li { background: var(--light-background); color: var(--accent); font-size: 0.85rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; }
 
 /* ---------- Modular modules ---------- */
 
@@ -315,7 +313,7 @@ h1, h2, h3, h4 { font-family: var(--font-ui), sans-serif; letter-spacing: -0.02e
 .viewer__arrow {
   flex: none; display: grid; place-items: center;
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
-  background: var(--accent-soft); color: var(--accent);
+  background: var(--light-background); color: var(--accent);
   font-size: 2rem; line-height: 1; text-decoration: none;
 }
 a.viewer__arrow:hover { background: var(--accent); color: var(--light-background); }
