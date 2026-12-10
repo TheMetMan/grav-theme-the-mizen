@@ -51,4 +51,5 @@ captions:
 
 You can customize the theme's CSS by editing the `user/themes/the-mizen/css/custom.css` file.
 Better still add a css/custom.css file to your site's inherited theme and add your customizations there.
+The colours are from a 4 colour palate with two colours lightened
 
