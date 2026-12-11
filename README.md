@@ -48,8 +48,21 @@ captions:
 ```
 
 ## css
-
 You can customize the theme's CSS by editing the `user/themes/the-mizen/css/custom.css` file.
 Better still add a css/custom.css file to your site's inherited theme and add your customizations there.
 The colours are from a 4 colour palate with two colours lightened
+
+## Creating an Inherited Theme
+If you require the functionality of the **Parent Theme** in your **Inherited theme** you will need to create the function `getSubscribedEvents()` in the inherited theme .php file and add this line `return array_merge(parent::getSubscribedEvents(),` to the function.
+Here is an example of one of my inherited themes which has other actions going on :
+```php
+public static function getSubscribedEvents(): array
+  {
+    return array_merge(parent::getSubscribedEvents(), [
+      'onThemeInitialized' => ['onThemeInitialized', 0],
+      'onTwigSiteVariables' => ['onTwigSiteVariables', 0],
+      'onTwigExtensions' => ['onTwigExtensions', 0],
+    ]);
+  }
+```
 
